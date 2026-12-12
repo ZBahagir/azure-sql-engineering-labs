@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and secrets
+secrets/
+credentials/
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+
+# Azure
+.azure/
+local.settings.json
+
+# Database files
+*.bak
+*.trn
+*.mdf
+*.ndf
+*.ldf
+*.bacpac
+*.dacpac
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
