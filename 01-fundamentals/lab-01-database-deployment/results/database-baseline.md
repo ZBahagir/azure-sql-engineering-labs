@@ -1,5 +1,9 @@
 # Azure SQL Database — Post-Deployment Baseline
 
+[Lab 01](../README.md) · [Diagnostic scripts](../scripts/README.md)
+
+Captured on 12 December 2026 before application data loading.
+
 ## Objective
 
 Validate the deployed Azure SQL Database configuration and
@@ -65,11 +69,11 @@ application workloads.
 
 ## 6. Initial Resource Utilization
 
-Peak values observed during the initial sampling period.
+Highest displayed values across 18 samples from 22:21:23 to 22:25:38 UTC. CPU and IO values are interval averages.
 
 | Metric | Value |
 |---|---|
-| Average CPU | 0.13% |
+| Peak interval-average CPU | 0.13% |
 | Average Data IO | 0.00% |
 | Average Log Write | 0.00% |
 | Maximum Worker Usage | 0.66% |
@@ -92,6 +96,19 @@ Peak values observed during the initial sampling period.
   application workload deployment.
 
 - Query Store was operational immediately after deployment.
+
+### What the log measurements mean
+
+| Source | Observation | Interpretation |
+|---|---:|---|
+| Portal | 9.6 GB | Log component of the storage estimate |
+| sys.database_files | 8 MB | Allocated log file size |
+| sys.dm_db_log_space_usage | 7.992 MB total, 0.586 MB used | Space reported by the log usage view |
+| sys.database_files.max_size | 180 GB | File metadata maximum |
+| sys.dm_user_db_resource_governance.log_size_in_mb | 256,000 MB | Internal default for a new log file |
+
+The last two values do not establish usable capacity. The reason for the difference
+remains open. See [resource governance column definitions](https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-objects/sys-dm-user-db-resource-governor-azure-sql-database).
 
 ## 8. Further Investigation
 
