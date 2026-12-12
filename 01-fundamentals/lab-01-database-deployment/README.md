@@ -54,7 +54,59 @@ Pending implementation.
 
 ## 6. Deployment
 
-Pending implementation.
+### 6.4 Azure SQL Logical Server Deployment
+
+An Azure SQL logical server was deployed in France Central
+following regional provisioning restrictions encountered
+in West Europe.
+
+| Property | Value |
+|---|---|
+| Logical Server | sql-zbhgr-lab-frc-001 |
+| Region | France Central |
+| Deployment Method | Azure Portal |
+| Connectivity | Public Endpoint |
+| Connection Policy | Default |
+| Minimum TLS Version | 1.2 |
+
+### 6.5 Azure SQL Database Configuration
+
+A General Purpose Serverless database was selected to support
+intermittent development workloads while minimizing operational
+costs.
+
+| Property | Value |
+|---|---|
+| Database | sqldb-ecommerce-dev-001 |
+| Service Tier | General Purpose |
+| Compute Tier | Serverless |
+| SKU | GP_S_Gen5_2 |
+| Minimum vCores | 0.5 |
+| Maximum vCores | 2 |
+| Minimum Memory | 2.05 GB |
+| Maximum Memory | 6 GB |
+| Maximum Data Size | 32 GB |
+| Transaction Log Allocation | 9.6 GB |
+| Backup Storage Redundancy | LRS |
+| Zone Redundancy | Disabled |
+| Overage Billing | Disabled |
+
+### 6.6 Deployment Results
+
+The deployment completed successfully.
+
+The following resources and configurations were provisioned:
+
+- Azure SQL logical server
+- Azure SQL Database
+- Client IP firewall rule
+- Default connection policy
+
+The database was verified as Online through the Azure Portal.
+
+![Deployment Success](screenshots/05-deployment-success.png)
+
+![Database Overview](screenshots/06-database-overview.png)
 
 ## 7. Testing and Validation
 
