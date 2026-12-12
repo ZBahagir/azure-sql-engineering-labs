@@ -62,7 +62,53 @@ Pending implementation.
 
 ## 8. Troubleshooting
 
-Pending implementation.
+### 8.1 Regional Provisioning Restriction
+
+#### Issue
+
+During the creation of an Azure SQL logical server, the initial
+deployment region (West Europe) returned the following validation
+error:
+
+> Your subscription does not have access to create a server
+> in the selected region.
+
+#### Investigation
+
+The following troubleshooting steps were performed:
+
+- Reviewed subscription-level Azure Policy assignments.
+- Identified an assigned policy named
+  "Allowed resource deployment regions" with a Deny effect.
+- Tested alternative European deployment regions.
+- Verified that France Central passed initial server validation.
+
+#### Findings
+
+Azure SQL resource provisioning may be restricted by subscription
+policies, regional service availability or capacity limitations.
+
+The exact cause of the West Europe restriction was not independently
+confirmed.
+
+#### Workaround
+
+France Central was selected as the alternative deployment region.
+
+The existing resource group was retained in West Europe.
+
+| Component | Region |
+|---|---|
+| Resource Group | West Europe |
+| Azure SQL Logical Server | France Central |
+| Azure SQL Database | France Central |
+
+#### Lessons Learned
+
+- Validate regional availability before finalizing cloud architecture.
+- Review subscription-level policies during deployment troubleshooting.
+- Resource groups and their contained resources can have different locations.
+- Successful initial validation does not guarantee successful provisioning.
 
 ## 9. Cost Analysis
 
