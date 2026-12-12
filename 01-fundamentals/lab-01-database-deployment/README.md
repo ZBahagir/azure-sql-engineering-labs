@@ -110,7 +110,13 @@ The database was verified as Online through the Azure Portal.
 
 ## 7. Testing and Validation
 
-Pending implementation.
+### 7.1 Post-Deployment Database Validation
+
+Database engine properties, resource governance, storage,
+isolation settings and Query Store configuration were
+investigated using T-SQL.
+
+[View detailed database baseline](results/database-baseline.md)
 
 ## 8. Troubleshooting
 
