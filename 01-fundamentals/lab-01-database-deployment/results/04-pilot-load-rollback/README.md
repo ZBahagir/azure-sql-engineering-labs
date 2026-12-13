@@ -1,6 +1,6 @@
 # 04 · A rehearsal before the full order load
 
-[All results](../README.md) · [Previous · Checkout integrity](../03-checkout-integrity/README.md)
+[All results](../README.md) · [Previous · Checkout integrity](../03-checkout-integrity/README.md) · [Next · Transaction batch size](../05-transaction-batch-size/README.md)
 
 **PASS · Azure SQL Database · 13 December 2026** Start with 2,000 orders, one percent of the final order target. The pilot also includes all 50 categories and 10 warehouses. It is an integrity test, not a production workload simulation.
 

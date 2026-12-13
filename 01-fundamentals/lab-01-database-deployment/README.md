@@ -134,7 +134,7 @@ The database was verified as Online through the Azure Portal.
 
 ## 7. Testing and Validation
 
-[Browse the four investigations in order](results/README.md)
+[Browse the investigations in order](results/README.md)
 
 ### 7.1 Post-Deployment Database Validation
 
@@ -195,6 +195,10 @@ The table above summarizes run 1. In [run 2](results/02-serverless-resume/run-02
 ### 7.5 Pilot data load
 
 [Review the 2,000-order rollback experiment](results/04-pilot-load-rollback/README.md) before generating the full workload.
+
+### 7.6 Transaction size benchmark
+
+[All nine trials passed](results/05-transaction-batch-size/performance-comparison.md). In rounds 2 and 3, with stable file sizes, 20 commits averaged 1.710 s, compared with 1.786 s for one commit and 1.801 s for 200 commits.
 
 ## 8. Troubleshooting
 

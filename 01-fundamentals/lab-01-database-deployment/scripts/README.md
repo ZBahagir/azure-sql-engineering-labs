@@ -26,6 +26,7 @@ governance analysis and database configuration assessment.
 | [14 - Checkout validation](14-validate-shop.sql) | Write temporary rows and roll back |
 | [15 - Pilot load](15-pilot.sql) | Synthetic orders and integrity checks. Rolls back by default. |
 | [16 - Pilot window](16-pilot-window.sql) | Read-only UTC sample comparison for script 15 |
+| [17 - Transaction size](17-transaction-batch-size.sql) | Commits synthetic rows to a dedicated scratch table and drops it on success |
 
 ## Environment
 
