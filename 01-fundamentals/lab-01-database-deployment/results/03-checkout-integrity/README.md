@@ -1,4 +1,6 @@
-# Does an order retain its price after a catalog change?
+# 03 · Does an order retain its price after a catalog change?
+
+[All results](../README.md) · [Previous · Serverless resume latency](../02-serverless-resume/README.md) · [Next · Pilot load and rollback](../04-pilot-load-rollback/README.md)
 
 **Status** · Azure checkout passed on 13 December 2026. All amounts are EUR. This exercise uses synthetic data.
 
@@ -29,11 +31,11 @@ erDiagram
 
 ## 2. Create the tables once
 
-In SSMS open a new query connected to sqldb-ecommerce-dev-001. Verify the target with `SELECT DB_NAME(), @@TRANCOUNT;`. The second value should be zero. Run [13-create-shop.sql](../scripts/13-create-shop.sql) as one batch. It commits ten empty tables and refuses to replace an existing shop schema. If the schema already exists, inspect it before proceeding.
+In SSMS open a new query connected to sqldb-ecommerce-dev-001. Verify the target with `SELECT DB_NAME(), @@TRANCOUNT;`. The second value should be zero. Run [13-create-shop.sql](../../scripts/13-create-shop.sql) as one batch. It commits ten empty tables and refuses to replace an existing shop schema. If the schema already exists, inspect it before proceeding.
 
 ## 3. Run a checkout and verify rollback
 
-Run [14-validate-shop.sql](../scripts/14-validate-shop.sql) in the same database. It checks metadata, creates a test order, deducts two units from ten, records payment and shipment, then raises the list price. It rolls back the transaction before returning PASS. The returned values reflect variables saved during checkout.
+Run [14-validate-shop.sql](../../scripts/14-validate-shop.sql) in the same database. It checks metadata, creates a test order, deducts two units from ten, records payment and shipment, then raises the list price. It rolls back the transaction before returning PASS. The returned values reflect variables saved during checkout.
 
 | Expected measurement | Value |
 |---|---:|
@@ -48,6 +50,6 @@ Run script 14 again. Both runs should pass without key conflicts. If a batch is 
 
 The SSMS run returned PASS with 10 tables, 11 trusted foreign keys, EUR 25.00 due and paid, 8 units during checkout and 0 open transactions.
 
-![Checkout validation in SSMS](../screenshots/09-checkout-pass.png)
+![Checkout validation in SSMS](../../screenshots/09-checkout-pass.png)
 
-[Lab 01](../README.md)
+[Lab 01](../../README.md)

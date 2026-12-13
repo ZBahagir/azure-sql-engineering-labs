@@ -134,13 +134,15 @@ The database was verified as Online through the Azure Portal.
 
 ## 7. Testing and Validation
 
+[Browse the four investigations in order](results/README.md)
+
 ### 7.1 Post-Deployment Database Validation
 
 Database engine properties, resource governance, storage,
 isolation settings and Query Store configuration were
 investigated using T-SQL.
 
-[View detailed database baseline](results/database-baseline.md)
+[View detailed database baseline](results/01-database-baseline/README.md)
 
 ### 7.2 Reproduce the checks
 
@@ -182,17 +184,17 @@ The investigation included:
 | Failed connection attempts | 0 |
 | Overnight pause-to-resume event interval | 9h 02m 02s |
 
-The table above summarizes run 1. In [run 2](results/resume-test-02.csv), the client received the first result after 46.618 seconds and three attempts. The fourth request returned in 249 ms.
+The table above summarizes run 1. In [run 2](results/02-serverless-resume/run-02-connection-latency.csv), the client received the first result after 46.618 seconds and three attempts. The fourth request returned in 249 ms.
 
-[Read the complete step-by-step experiment](results/serverless-auto-pause.md)
+[Read the complete step-by-step experiment](results/02-serverless-resume/README.md)
 
 ### 7.4 Checkout integrity
 
-[Create ten tables and test a checkout](results/checkout.md). The walkthrough checks historical prices, payment totals, stock and rollback before bulk loading.
+[Create ten tables and test a checkout](results/03-checkout-integrity/README.md). The walkthrough checks historical prices, payment totals, stock and rollback before bulk loading.
 
 ### 7.5 Pilot data load
 
-[Review the 2,000-order rollback experiment](results/pilot.md) before generating the full workload.
+[Review the 2,000-order rollback experiment](results/04-pilot-load-rollback/README.md) before generating the full workload.
 
 ## 8. Troubleshooting
 

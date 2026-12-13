@@ -1,4 +1,8 @@
-# Did the first SQL connection wake the database?
+# 02 · Did the first SQL connection wake the database?
+
+[All results](../README.md) · [Previous · Post-deployment baseline](../01-database-baseline/README.md) · [Next · Checkout integrity](../03-checkout-integrity/README.md)
+
+[Run 02 timing data](run-02-connection-latency.csv) · [Paused state](../../screenshots/07-database-paused.png) · [Activity log](../../screenshots/08-resume-activity-log.png)
 
 **Lab 01 · Azure SQL Database · France Central · 13 December 2026**
 
@@ -18,7 +22,7 @@ On the morning of the test the portal showed **Paused** with 96,941 of 100,000 f
 
 ## 2. Measure the first response and three subsequent responses
 
-Review [12-connection-latency.ps1](../scripts/12-connection-latency.ps1). For another lab, replace the server and database in the connection string. Use a valid SQL login and an allowed client IP. Enter credentials only at the prompt.
+Review [12-connection-latency.ps1](../../scripts/12-connection-latency.ps1). For another lab, replace the server and database in the connection string. Use a valid SQL login and an allowed client IP. Enter credentials only at the prompt.
 
 From the Lab 01 folder in Windows PowerShell, run the following command before opening SSMS.
 
@@ -76,7 +80,7 @@ Write-Host ("{0} result UTC {1:o}" -f $phase, [DateTime]::UtcNow)
 1. Confirm Paused again and record the portal observation time. Keep other clients disconnected.
 2. Run the instrumented script. Save the timestamps, attempt counts and timings.
 3. Compare the first client interval with the matching resume operation in UTC. If resume completed before the client started, classify the run as already online. If the intervals overlap, investigate the initiating event before attributing the wake-up to this client.
-4. Only after timing, run [11-serverless-monitoring.sql](../scripts/11-serverless-monitoring.sql) in SSMS. Disconnect when finished.
+4. Only after timing, run [11-serverless-monitoring.sql](../../scripts/11-serverless-monitoring.sql) in SSMS. Disconnect when finished.
 5. Collect at least three independent pause cycles before summarizing typical startup latency.
 
 ## 6. Run 2 — Where did the time go?
@@ -119,4 +123,4 @@ Client and Activity Log times are UTC. The original timestamps lack a time-zone 
 ## 8. Takeaway
 
 For an application timeout decision, report the observed 46.618 seconds to first result. A single run cannot establish a typical startup time. The 5.473-second follow-up also merits investigation. Repeat across independent pause cycles, recording attempt timestamps and SQL error numbers, before choosing a retry budget.
-[Microsoft Learn — Serverless auto-pause and auto-resume](https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-auto-pause-resume) · [Back to Lab 01](../README.md)
+[Microsoft Learn — Serverless auto-pause and auto-resume](https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-auto-pause-resume) · [Back to Lab 01](../../README.md)

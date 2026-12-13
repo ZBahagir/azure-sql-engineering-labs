@@ -56,7 +56,7 @@ procedures and lessons learned.
 I deployed an Azure SQL serverless database in France Central and connected from SSMS.
 The database reported MAXDOP 8 while the workload group reported 1. An execution plan test is still open.
 
-[Run the 10 diagnostic scripts](01-fundamentals/lab-01-database-deployment/scripts/README.md) · [Read the baseline](01-fundamentals/lab-01-database-deployment/results/database-baseline.md)
+[Run the 10 diagnostic scripts](01-fundamentals/lab-01-database-deployment/scripts/README.md) · [Browse Lab 01 results](01-fundamentals/lab-01-database-deployment/results/README.md)
 
 ## Technologies and Tools
 

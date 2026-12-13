@@ -1,6 +1,8 @@
-# Azure SQL Database — Post-Deployment Baseline
+# 01 · Azure SQL Database — Post-Deployment Baseline
 
-[Lab 01](../README.md) · [Diagnostic scripts](../scripts/README.md)
+[All results](../README.md) · [Next · Serverless resume latency](../02-serverless-resume/README.md)
+
+[Lab 01](../../README.md) · [Diagnostic scripts](../../scripts/README.md)
 
 Captured on 12 December 2026 before application data loading.
 
