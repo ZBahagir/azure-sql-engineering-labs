@@ -20,6 +20,12 @@ governance analysis and database configuration assessment.
 | [08 - Query Store](08-query-store-configuration.sql) | Query Store operational configuration |
 | [09 - Transaction Log](09-transaction-log-usage.sql) | Log usage and reuse status |
 | [10 - In-Memory OLTP](10-in-memory-oltp-support.sql) | Feature availability and filegroup metadata |
+| [11 - Serverless monitoring](11-serverless-monitoring.sql) | Sample usage after resume |
+| [12 - Connection latency](12-connection-latency.ps1) | Time fresh PowerShell connections |
+| [13 - Shop schema](13-create-shop.sql) | Create ten persistent lab tables |
+| [14 - Checkout validation](14-validate-shop.sql) | Write temporary rows and roll back |
+| [15 - Pilot load](15-pilot.sql) | Synthetic orders and integrity checks. Rolls back by default. |
+| [16 - Pilot window](16-pilot-window.sql) | Read-only UTC sample comparison for script 15 |
 
 ## Environment
 
@@ -51,12 +57,10 @@ Execute using an appropriately authorized account.
 
 ## Operational Considerations
 
-- All scripts contain read-only queries.
-- No database configuration changes are performed.
-- No persistent database objects are created.
-- Results may vary across service tiers and workloads.
-- Active connections can prevent serverless auto-pause.
-- Review diagnostic output before sharing it publicly.
+- Scripts 01–11 read metadata and metrics. Run script 12 in Windows PowerShell.
+- Script 13 creates permanent objects and needs schema and table creation permissions.
+- Script 14 needs metadata, read and write access. Use a fresh lab session.
+- Connections can wake the database and consume free compute.
 
 ## Author
 

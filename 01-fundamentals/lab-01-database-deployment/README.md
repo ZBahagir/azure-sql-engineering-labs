@@ -2,7 +2,7 @@
 
 **Category:** Fundamentals
 
-**Status:** Deployment and SSMS validation complete · Workload and pause tests pending
+**Status:** Deployment and SSMS validation complete · Resume tests recorded · Checkout passed · Pilot rollback passed
 
 **Platform:** Microsoft Azure SQL Database
 
@@ -160,7 +160,7 @@ Finish with 09–10 for log usage and In-Memory OLTP support.
 The baseline records the original queries. The expanded scripts still need a full rerun.
 The MAXDOP settings alone do not measure the degree of parallelism of a particular query.
 
-### 7.2 Serverless Auto-Pause and Resume Investigation
+### 7.3 Serverless Auto-Pause and Resume Investigation
 
 An experiment was conducted to investigate Azure SQL Serverless
 auto-pause behavior and connection latency following inactivity.
@@ -182,10 +182,17 @@ The investigation included:
 | Failed connection attempts | 0 |
 | Overnight pause-to-resume event interval | 9h 02m 02s |
 
-The relationship between database resumption and initial
-connection latency requires further controlled testing.
+The table above summarizes run 1. In [run 2](results/resume-test-02.csv), the client received the first result after 46.618 seconds and three attempts. The fourth request returned in 249 ms.
 
 [Read the complete step-by-step experiment](results/serverless-auto-pause.md)
+
+### 7.4 Checkout integrity
+
+[Create ten tables and test a checkout](results/checkout.md). The walkthrough checks historical prices, payment totals, stock and rollback before bulk loading.
+
+### 7.5 Pilot data load
+
+[Review the 2,000-order rollback experiment](results/pilot.md) before generating the full workload.
 
 ## 8. Troubleshooting
 
