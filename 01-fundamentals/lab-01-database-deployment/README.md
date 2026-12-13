@@ -160,6 +160,33 @@ Finish with 09–10 for log usage and In-Memory OLTP support.
 The baseline records the original queries. The expanded scripts still need a full rerun.
 The MAXDOP settings alone do not measure the degree of parallelism of a particular query.
 
+### 7.2 Serverless Auto-Pause and Resume Investigation
+
+An experiment was conducted to investigate Azure SQL Serverless
+auto-pause behavior and connection latency following inactivity.
+
+The investigation included:
+
+- Verification of the paused database state
+- Free compute allowance consumption
+- PowerShell connection latency measurements
+- Connection pooling considerations
+- Azure Activity Log analysis
+- Comparison of initial and subsequent connections
+
+| Metric | Observed Result |
+|---|---:|
+| Initial response time | 523 ms |
+| Median warm response time | 256 ms |
+| Additional response latency | 267 ms |
+| Failed connection attempts | 0 |
+| Overnight pause-to-resume event interval | 9h 02m 02s |
+
+The relationship between database resumption and initial
+connection latency requires further controlled testing.
+
+[Read the complete step-by-step experiment](results/serverless-auto-pause.md)
+
 ## 8. Troubleshooting
 
 ### 8.1 Regional Provisioning Restriction
@@ -221,6 +248,8 @@ The portal showed 41.6 GB in the storage estimate, including 9.6 GB for the log
 (30% of 32 GB). SSMS reported an allocated log file of 8 MB with about 0.586 MB used.
 Those figures answer different questions. The estimate describes pricing and the SQL
 measurements describe the file at the time of sampling.
+
+[Explore the cost of keeping an order database online](../../docs/oltp/README.md) and the benchmark planned for Lab 04.
 
 ## 10. Resource cleanup and reuse
 
