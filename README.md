@@ -53,6 +53,7 @@ procedures and lessons learned.
 | 14 | [Automated backup investigation](03-backup-and-recovery/lab-14-automated-backups/README.md) | Observations complete |
 | 15 | [Selective recovery with PITR](03-backup-and-recovery/lab-15-point-in-time-recovery/README.md) | Passed |
 | 16 | [Deleted database recovery](03-backup-and-recovery/lab-16-deleted-database-recovery/README.md) | Passed |
+| 17 | [Long-term retention eligibility](03-backup-and-recovery/lab-17-long-term-retention/README.md) | In progress |
 
 ### Lab 01 findings
 

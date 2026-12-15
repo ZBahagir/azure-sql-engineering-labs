@@ -17,6 +17,8 @@ The batch generated and validated **13,210 rows in 209 ms**, including the rollb
 
 ![SSMS result showing a successful rollback](../../screenshots/13-pilot-pass.png)
 
+*Figure 1. All 2,000 orders passed validation. The rollback left zero test orders.*
+
 ### File size and log occupancy
 
 | Measure | Before | After | Change |
@@ -56,6 +58,8 @@ On 13 December 2026 at 11:59:40.924 UTC, 5 minutes 21.744 seconds after the batc
 The lower counter is consistent with an intervening log backup. These snapshots do not establish its exact time or the cause of every change in occupancy. The allocated file size and the amount of log space in use are separate measurements.
 
 ![Log occupancy at 11:59 UTC](../../screenshots/15-log-follow-up.png)
+
+*Figure 2. Used log space fell to 2.24 MB while the file stayed near 8 MB.*
 
 ### Reproduce and inspect
 

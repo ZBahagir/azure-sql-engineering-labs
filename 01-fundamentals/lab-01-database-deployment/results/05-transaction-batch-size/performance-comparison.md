@@ -12,6 +12,10 @@ Each cell in the first three columns is elapsed time in milliseconds. The changi
 | B · 20 commits | 1766 | 1676 | 1744 | 1728.7 | 1744 | 1676–1766 | 46.9 | 115,754 |
 | C · 200 commits | 4012 | 1795 | 1806 | 2537.7 | 1806 | 1795–4012 | 1276.8 | 90,671 |
 
+![Mean rows per second for one, twenty and two hundred commits](throughput.svg)
+
+*Figure 1. Mode B led across the three rounds. The average includes the file growth in round 1.*
+
 Run `python3 summarize.py` from this folder to reproduce the summaries. Throughput is the arithmetic mean of per-run rates. The sample standard deviations describe just three observations per mode.
 
 ## Compare matched rounds

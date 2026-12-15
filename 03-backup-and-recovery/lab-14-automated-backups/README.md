@@ -14,6 +14,10 @@ Connect to the user database in SSMS and run [01-backup-history.sql](scripts/01-
 | Differential | 1 | Dec 13 11:49:52 | Dec 13 11:49:53 |
 | Log | 29 | Dec 12 21:53:50 | Dec 13 12:59:31 |
 
+![The first inventory contained one full, one differential and 29 log backups](screenshots/02-summary.png)
+
+*Figure 1. The first inventory contained one full, one differential and 29 log backups.*
+
 [History](screenshots/01-history.png) · [Summary](screenshots/02-summary.png) · [Summary CSV](results/01-summary.csv) · [Intervals](screenshots/03-intervals.png)
 
 The interval query captured another log backup at 13:09:30, 599 seconds after the last summary row. Several adjacent finishes were 300 seconds apart. The longest visible gap ran from 23:44:15 to 08:50:55 (9 h 06 min 40 s). It spans the previously observed overnight pause. A gap between recorded completions does not measure data loss. Verify recovery with a known committed row.
@@ -38,6 +42,10 @@ Open the logical server, then Data management → Backups. Select Active and rec
 - Differential frequency was configured for 12 hours. One observed differential cannot establish a recurring interval.
 - No LTR backups or weekly, monthly or yearly LTR policies appeared. The selected free offer uses locally redundant backup storage.
 - Azure manages the backup files. The source database can be used for a point-in-time restore to a separate billable database. No restore was executed in Lab 14.
+
+![The portal shows seven days of PITR retention and a 12-hour differential schedule](screenshots/06-retention.png)
+
+*Figure 2. The portal shows seven days of PITR retention and a 12-hour differential schedule.*
 
 [Server page](screenshots/04-backups.png) · [Restore point](screenshots/05-pitr.png) · [Retention](screenshots/06-retention.png)
 

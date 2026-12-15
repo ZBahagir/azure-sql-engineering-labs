@@ -4,6 +4,24 @@
 
 The seed commit was confirmed by 13:24:18.527 UTC. We restored to 13:25:00 UTC, before the incident recorded at 13:27:05.430. The dry run left €49 and the committed repair preserved both later writes, bringing the total to €91.50. We reused the temporary copy in [Lab 16](../lab-16-deleted-database-recovery/README.md).
 
+## What changed on the source?
+
+![Order 102 is missing](screenshots/15-02-incident.png)
+
+*Figure 1. Order 102 is missing. Orders 101 and 103 include changes made after the restore point.*
+
+![The restored copy supplied order 102 and its original creation time](screenshots/15-07-extracted.png)
+
+*Figure 2. The restored copy supplied order 102 and its original creation time.*
+
+![The upper grid previews three rows](screenshots/15-08-dry-run.png)
+
+*Figure 3. The upper grid previews three rows. After rollback the lower grid reports two rows and €49.*
+
+![The commit restored €42](screenshots/15-09-committed.png)
+
+*Figure 4. The commit restored €42.50 and preserved both later writes. The final total is €91.50.*
+
 ## Reproduction
 
  Only the dedicated synthetic table dbo.Lab15Recovery is modified. Use fresh SSMS sessions with autocommit. The Azure restore creates a separate paid database. Check pricing before submitting. Keep the free offer on the source.

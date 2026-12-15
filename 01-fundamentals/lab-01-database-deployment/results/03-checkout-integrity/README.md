@@ -52,4 +52,6 @@ The SSMS run returned PASS with 10 tables, 11 trusted foreign keys, EUR 25.00 du
 
 ![Checkout validation in SSMS](../../screenshots/09-checkout-pass.png)
 
+*Figure 1. The €25 order matches the payment. The session ended with zero open transactions.*
+
 [Lab 01](../../README.md)

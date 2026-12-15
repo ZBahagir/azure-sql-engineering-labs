@@ -12,6 +12,10 @@ Run 1 returned its first result in 523 ms. Run 2 took **46.618 seconds** across 
 
 An ordering application that sits idle overnight may have a slower first request in the morning. I wanted to know how long a client would wait for a usable connection and whether a retry would be necessary. I used a single constant query to keep application data and query complexity out of the measurement.
 
+![Run 2 response times fell from 46,618 to 249 ms](latency.svg)
+
+*Figure 1. The first warm connection still took over five seconds. The third returned in under a quarter second.*
+
 ## 1. Establish the starting state
 
 I used a General Purpose serverless database with 0.5–2 vCores, 32 GB maximum data storage and overage billing disabled. The client was Windows PowerShell on a Windows 11 VM.
@@ -58,6 +62,10 @@ These are the successful event timestamps visible in the portal, in Amsterdam ti
 | 13 Dec 00:44:50 | 13 Dec 09:46:52 | 9 h 02 min 02 s |
 
 The final resume succeeded at **08:46:52 UTC**. The nine-hour gap spans two completed events. Measuring the resume operation itself requires the start and end of that same resume. The screenshot does not establish who initiated it. I excluded the earlier 23:01:24 pause because the visible status was Started.
+
+![Azure Activity Log showing pause and resume operations](../../screenshots/08-resume-activity-log.png)
+
+*Figure 2. Read the portal events in chronological order and compare them with the UTC timestamps below.*
 
 ### Run 1 event correlation
 

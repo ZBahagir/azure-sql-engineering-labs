@@ -44,6 +44,14 @@ Start with round 1 and review consumption before repeating. Rotation helps distr
 - Use [script 16](../../scripts/16-pilot-window.sql) with each run's UTC bounds. Multiple runs in a shared resource interval cannot be separated from that sample. Space runs apart if you need separate intervals. Do not infer throttling from a single average.
 - A successful run drops only its own scratch table. The shop tables remain unchanged. After a failure or cancellation, close the dedicated connection and inspect dbo.Lab01_OrderBatch05 before removing any leftover test rows or table. Earlier commits may remain. Disconnect when finished.
 
-## 5. Interpret the results
+## 5. How file growth affected the comparison
 
 Mode B led every round. See the [final analysis](performance-comparison.md) and [recalculate the statistics](summarize.py). A fast import is only suitable if its transaction boundaries meet the business requirement for atomicity.
+
+![17 round 01 mode a](../../screenshots/17-round-01-mode-a.png)
+
+*Figure 1. A single commit took 4,322 ms while the log grew from 8 to 56 MB.*
+
+![23 round 02 mode a](../../screenshots/23-round-02-mode-a.png)
+
+*Figure 2. The same mode took 1,781 ms with stable file sizes. The first run alone cannot isolate the cost of committing.*

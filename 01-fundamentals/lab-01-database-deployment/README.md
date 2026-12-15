@@ -130,7 +130,11 @@ The database was verified as Online through the Azure Portal.
 
 ![Deployment Success](screenshots/05-deployment-success.png)
 
+*Figure 1. Azure reports that deployment succeeded.*
+
 ![Database Overview](screenshots/06-database-overview.png)
+
+*Figure 2. The database overview confirms the resource is online.*
 
 ## 7. Testing and Validation
 
