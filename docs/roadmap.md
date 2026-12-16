@@ -21,9 +21,9 @@
 
 ## Phase 3 — Backup and Recovery
 
-- [ ] Lab 14 — Automated Backups
-- [ ] Lab 15 — Point-in-Time Recovery
-- [ ] Lab 16 — Deleted Database Recovery
+- [x] [Lab 14 — Automated Backups](../03-backup-and-recovery/lab-14-automated-backups/README.md)
+- [x] [Lab 15 — Point-in-Time Recovery](../03-backup-and-recovery/lab-15-point-in-time-recovery/README.md)
+- [x] [Lab 16 — Deleted Database Recovery](../03-backup-and-recovery/lab-16-deleted-database-recovery/README.md)
 - [ ] Lab 17 — Long-Term Retention
 - [ ] Lab 18 — Geo-Restore
 - [ ] Lab 19 — RPO and RTO Validation

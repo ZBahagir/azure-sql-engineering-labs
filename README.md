@@ -38,7 +38,7 @@ procedures and lessons learned.
 |---|---|---|
 | 01. Fundamentals | Deployment, architecture, DTU, vCore, Serverless | In progress |
 | 02. Security and Networking | Entra ID, Private Endpoints, TDE, Auditing | Planned |
-| 03. Backup and Recovery | PITR, LTR, Geo-Restore | Planned |
+| 03. Backup and Recovery | PITR, LTR, Geo-Restore | In progress |
 | 04. High Availability and DR | Geo-Replication, Failover Groups | Planned |
 | 05. Performance Tuning | Query Store, DMVs, Resource utilization | Planned |
 | 06. Monitoring and Automation | Azure Monitor, PowerShell, Terraform | Planned |
@@ -50,6 +50,9 @@ procedures and lessons learned.
 | Lab | Title | Status |
 |---|---|---|
 | 01 | [Deploying Azure SQL Database](01-fundamentals/lab-01-database-deployment/README.md) | In progress |
+| 14 | [Automated backup investigation](03-backup-and-recovery/lab-14-automated-backups/README.md) | Observations complete |
+| 15 | [Selective recovery with PITR](03-backup-and-recovery/lab-15-point-in-time-recovery/README.md) | Passed |
+| 16 | [Deleted database recovery](03-backup-and-recovery/lab-16-deleted-database-recovery/README.md) | Passed |
 
 ### Lab 01 findings
 
